@@ -17,6 +17,34 @@ const spaceGrotesk = localFont({
   display: "swap",
 });
 
+const inter = localFont({
+  src: "./fonts/Inter.ttf",
+  variable: "--font-inter",
+  weight: "100 900",
+  display: "swap",
+});
+
+const outfit = localFont({
+  src: "./fonts/Outfit.ttf",
+  variable: "--font-outfit",
+  weight: "100 900",
+  display: "swap",
+});
+
+const sora = localFont({
+  src: "./fonts/Sora.ttf",
+  variable: "--font-sora",
+  weight: "100 800",
+  display: "swap",
+});
+
+const instrumentSans = localFont({
+  src: "./fonts/InstrumentSans.ttf",
+  variable: "--font-instrument-sans",
+  weight: "400 700",
+  display: "swap",
+});
+
 const jetbrainsMono = localFont({
   src: "./fonts/JetBrainsMono.ttf",
   variable: "--font-mono",
@@ -70,7 +98,7 @@ export default function RootLayout({
   return (
     <html
       lang="pt-BR"
-      className={`${fraunces.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable}`}
+      className={`${fraunces.variable} ${spaceGrotesk.variable} ${inter.variable} ${outfit.variable} ${sora.variable} ${instrumentSans.variable} ${jetbrainsMono.variable}`}
     >
       <body>
         <LenisProvider>{children}</LenisProvider>

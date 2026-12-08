@@ -16,7 +16,6 @@ export const track = style({
   background: "rgba(10, 11, 15, 0.82)",
   backdropFilter: "blur(12px)",
   WebkitBackdropFilter: "blur(12px)",
-  border: `1px solid ${vars.color.borderSubtle}`,
   borderRadius: 16,
   "@media": {
     [breakpoints.lg]: {

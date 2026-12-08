@@ -1,16 +1,140 @@
 import { style } from "@vanilla-extract/css";
-import { vars } from "@/styles/theme.css";
+import { vars, breakpoints } from "@/styles/theme.css";
 
 export const card = style({
   position: "relative",
   display: "flex",
   flexDirection: "column",
   gap: vars.space.md,
-  padding: vars.space.xl,
+  height: "100%",
   overflow: "hidden",
   background: "#0B0D10",
   borderRadius: 24,
   cursor: "pointer",
+});
+
+export const modalCard = style([
+  card,
+  {
+    width: "min(920px, 100%)",
+    height: "auto",
+    maxHeight: "calc(100dvh - 48px)",
+    flex: "none",
+    overflowY: "auto",
+    overscrollBehavior: "contain",
+    cursor: "default",
+    border: "1px solid #2A2D35",
+    boxShadow: "0 24px 80px rgba(0, 0, 0, 0.6)",
+  },
+]);
+
+export const modalCardFull = style([
+  modalCard,
+  {
+    width: "min(1100px, 100%)",
+  },
+]);
+
+export const cardHidden = style({
+  visibility: "hidden",
+});
+
+export const modalClose = style({
+  position: "absolute",
+  top: 16,
+  right: 16,
+  zIndex: 5,
+  width: 40,
+  height: 40,
+  display: "inline-flex",
+  alignItems: "center",
+  justifyContent: "center",
+  flexShrink: 0,
+  border: "1px solid rgba(255, 255, 255, 0.16)",
+  borderRadius: "50%",
+  background: "rgba(11, 13, 16, 0.9)",
+  color: vars.color.secondary,
+});
+
+export const cardPreview = style({
+  position: "relative",
+  display: "grid",
+  placeItems: "center",
+  width: "100%",
+  minHeight: 180,
+  aspectRatio: "16 / 10",
+  margin: 0,
+  overflow: "hidden",
+  border: `1px solid ${vars.color.borderSubtle}`,
+  borderRadius: 12,
+  background: "linear-gradient(145deg, #11151B, #080A0D)",
+  "@media": {
+    [breakpoints.lg]: {
+      flex: "1 1 0%",
+      minHeight: 140,
+      aspectRatio: "auto",
+    },
+  },
+});
+
+export const showcasePreview = style([
+  cardPreview,
+  {
+    aspectRatio: "686 / 460",
+    "@media": {
+      [breakpoints.lg]: {
+        flex: "0 0 auto",
+        aspectRatio: "686 / 460",
+      },
+    },
+  },
+]);
+
+export const fullShowcasePreview = style([
+  cardPreview,
+  {
+    display: "block",
+    minHeight: 0,
+    aspectRatio: "auto",
+    background: "#0066FF",
+    "@media": {
+      [breakpoints.lg]: {
+        flex: "0 0 auto",
+        minHeight: 0,
+        aspectRatio: "auto",
+      },
+    },
+  },
+]);
+
+export const fixedHeightPreview = style([
+  cardPreview,
+  {
+    height: 350,
+    minHeight: 350,
+    aspectRatio: "auto",
+    "@media": {
+      [breakpoints.lg]: {
+        flex: "0 0 350px",
+        minHeight: 350,
+      },
+    },
+  },
+]);
+
+export const cardPreviewImage = style({
+  objectFit: "contain",
+  padding: vars.space.sm,
+});
+
+export const cardPreviewPlaceholder = style({
+  padding: vars.space.md,
+  color: vars.color.faint,
+  fontFamily: vars.font.mono,
+  fontSize: 11,
+  letterSpacing: "0.08em",
+  textAlign: "center",
+  textTransform: "uppercase",
 });
 
 // barra de acento segmentada: ciano / rosa / cinza — sem gradiente e sem gap
@@ -38,6 +162,13 @@ export const accentPink = style({
 export const accentGray = style({
   background: vars.color.faint,
   flex: 1,
+});
+
+export const cardContent = style({
+  display: "flex",
+  flexDirection: "column",
+  gap: vars.space.md,
+  padding: `0 ${vars.space.xl} ${vars.space.xl}`,
 });
 
 export const cardHead = style({

@@ -2,6 +2,15 @@ import type { Project } from "./types";
 
 export const projects: Project[] = [
   {
+    layout: "saae",
+    name: "SAAE",
+    category: "App Mobile de Água & Saneamento",
+    description:
+      "Aplicativo mobile para serviços de água e saneamento: faturas, consumo, solicitações e comunicados. Lógica compartilhada entre Android e iOS com Kotlin Multiplatform.",
+    stack: ["Kotlin Multiplatform", "Jetpack Compose", "SwiftUI", "Ktor"],
+  },
+  {
+    layout: "lienne",
     name: "Lienne",
     category: "AI Workspace",
     description:
@@ -9,17 +18,19 @@ export const projects: Project[] = [
     stack: ["Kotlin", "Compose", "AI SDK"],
   },
   {
-    name: "AI SDK",
-    category: "AI Infrastructure",
+    layout: "dalen",
+    name: "Dorava",
+    category: "App Mobile de E-Commerce",
     description:
-      "SDK completo para integração de modelos de IA, com interoperabilidade total entre linguagens. Inspirado no Vercel AI SDK e OpenAI Java SDK, escrito inteiramente em Kotlin.",
-    stack: ["Kotlin", "Multi-language", "AI"],
+      "Aplicativo mobile de e-commerce multiplataforma, com Flutter e backend em Spring.",
+    stack: ["TypeScript", "Kotlin", "Dart", "React", "Flutter", "Spring"],
   },
   {
-    name: "Dorava",
-    category: "E-Commerce Platform",
+    layout: "dorava",
+    name: "Dalen",
+    category: "Blockchain & Mobile Wallet",
     description:
-      "Plataforma de e-commerce multiplataforma. Frontend em React, mobile com Flutter e backend em Spring, unificando TypeScript, Kotlin e Dart.",
-    stack: ["TypeScript", "Kotlin", "Dart", "React", "Flutter", "Spring"],
+      "Rede blockchain em devnet baseada no consenso DPCA e no ativo DLN, com carteira Android para transferências, pagamentos via QR e consulta da rede.",
+    stack: ["Kotlin/Native", "DPCA", "Kotlin Multiplatform", "Android"],
   },
 ];

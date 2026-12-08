@@ -1,0 +1,81 @@
+import type { ShowcaseIconName } from "../SaaeShowcase/icons";
+import { saaeShowcaseModel } from "../SaaeShowcase/model";
+
+export const saaeShowcaseFullModel = {
+  labels: {
+    splash: "Splash Screen",
+    auth: "Autenticação",
+    home: "Home",
+    invoices: "Faturas",
+    services: "Serviços",
+    profile: "Perfil",
+    support: "Atendimento Online",
+    settings: "Configurações",
+  },
+  home: saaeShowcaseModel,
+  consumption: [
+    { month: "Jun", value: 12, height: 32 },
+    { month: "Jul", value: 15, height: 44 },
+    { month: "Ago", value: 13, height: 36 },
+    { month: "Set", value: 16, height: 48 },
+    { month: "Out", value: 15, height: 44 },
+    { month: "Nov", value: 14, height: 40 },
+  ],
+  news: [
+    {
+      type: "Comunicado",
+      date: "Hoje",
+      title: "Manutenção preventiva no Reservatório Central",
+      description: "Programada para domingo, das 6h às 11h, com retorno gradual no bairro Centro.",
+    },
+    {
+      type: "Notícia",
+      date: "18 Nov",
+      title: "Atualização cadastral 2026 aberta",
+      description: "Mantenha seus dados e telefone em dia pelo aplicativo para receber avisos.",
+    },
+  ],
+  invoices: [
+    { period: "Outubro / 2026", detail: "Pago em 09/11/2026 • 15 m³", amount: "R$ 124,90" },
+    { period: "Setembro / 2026", detail: "Pago em 10/10/2026 • 16 m³", amount: "R$ 131,20" },
+    { period: "Agosto / 2026", detail: "Pago em 08/09/2026 • 13 m³", amount: "R$ 112,60" },
+  ],
+  serviceCatalog: [
+    { label: "Vazamento", icon: "drop" },
+    { label: "Falta de água", icon: "home" },
+    { label: "Religação", icon: "wrench" },
+    { label: "Ligação nova", icon: "plus" },
+    { label: "Titularidade", icon: "renew" },
+    { label: "Hidrômetro", icon: "chart" },
+    { label: "Débito Automático", icon: "renew" },
+    { label: "Vistoria Técnica", icon: "check" },
+    { label: "Desligamento de água", icon: "block" },
+    { label: "Qualidade da água", icon: "drop" },
+    { label: "Biblioteca de informações", icon: "document" },
+    { label: "Notícias", icon: "document" },
+    { label: "Fale com o SAAE", icon: "chat" },
+    { label: "Ouvidoria", icon: "chat" },
+  ] satisfies readonly { label: string; icon: ShowcaseIconName }[],
+  profile: {
+    initials: "MC",
+    name: "Mariana Costa",
+    document: "CPF •••.482.190-12",
+    email: "mariana.costa@email.com",
+    phone: "(19) 99841-2034",
+    address: "Rua das Acácias, 240 — Centro",
+    meter: "Residencial • Hidrômetro #H84920",
+  },
+  chat: [
+    { from: "saae", text: "Olá, Mariana! Como o SAAE pode ajudar com a sua matrícula 048291-7 hoje?", time: "11:14" },
+    { from: "user", text: "Oi! Notei que minha fatura de novembro veio um pouco acima da média e queria confirmar a leitura.", time: "11:15" },
+    { from: "saae", text: "Já conferimos sua matrícula! A leitura registrada em 28/11 foi de 14 m³, dentro da faixa normal do imóvel.", time: "11:16" },
+    { from: "user", text: "Entendi, obrigado! Consigo pagar via Pix por aqui mesmo?", time: "11:17" },
+    { from: "saae", text: "Sim! O pagamento via Pix tem baixa imediata. Se preferir, podemos enviar o código Copia e Cola agora.", time: "11:18" },
+  ],
+  quickReplies: ["Enviar código Pix", "Solicitar revisão", "Encerrar chat"],
+  notificationSettings: [
+    { title: "Alertas de vencimento", description: "Lembrar 3 dias antes da fatura", icon: "bell", enabled: true },
+    { title: "Avisos de falta de água", description: "Manutenções no seu bairro", icon: "home", enabled: true },
+    { title: "Comunicados do SAAE", description: "Campanhas e notícias da cidade", icon: "chat", enabled: false },
+  ] satisfies readonly { title: string; description: string; icon: ShowcaseIconName; enabled: boolean }[],
+} as const;

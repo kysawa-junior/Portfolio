@@ -21,22 +21,6 @@ export const showcase = style({
 });
 export const header = style({ display: "grid", gridTemplateColumns: "1fr auto 1fr", alignItems: "center" });
 export const headerLogo = style({ gridColumn: 2, width: 64, height: "auto", color: "#FFFFFF" });
-export const codePreview = style({
-  gridColumn: 3,
-  justifySelf: "end",
-  display: "inline-flex",
-  alignItems: "center",
-  gap: 4,
-  marginRight: 40,
-  padding: "8px 16px",
-  borderRadius: 999,
-  background: "#FFFFFF",
-  color: teal,
-  fontSize: 12,
-  fontWeight: 600,
-  whiteSpace: "nowrap",
-  "@media": { "(max-width: 600px)": { display: "none" } },
-});
 export const screensGrid = style({
   display: "grid",
   gridTemplateColumns: "repeat(auto-fit, 216px)",
@@ -44,7 +28,7 @@ export const screensGrid = style({
   columnGap: 24,
   rowGap: 32,
 });
-export const phoneItem = style({ display: "flex", flexDirection: "column", alignItems: "center", gap: 8 });
+export const phoneItem = style({ position: "relative", display: "flex", flexDirection: "column", alignItems: "center", gap: 8 });
 export const phone = style({
   width: 216,
   height: 448,

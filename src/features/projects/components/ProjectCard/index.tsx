@@ -27,6 +27,9 @@ import {
   cardHead,
   cardName,
   cardArrow,
+  cardArrowIcon,
+  cardHintGroup,
+  cardHint,
   cardCategory,
   cardDesc,
   cardStack,
@@ -154,15 +157,28 @@ export function ProjectCard({
             {p.name}
           </h3>
           {!expanded ? (
-            <motion.span
-              className={cardArrow}
-              variants={{ hover: { x: 4, y: -4 } }}
-            >
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M7 17L17 7" />
-                <path d="M7 7h10v10" />
-              </svg>
-            </motion.span>
+            <span className={cardHintGroup}>
+              <motion.span
+                className={cardHint}
+                animate={
+                  reduceMotion
+                    ? undefined
+                    : { backgroundPosition: ["0% 50%", "100% 50%", "0% 50%"] }
+                }
+                transition={{ duration: 2.4, repeat: Infinity, ease: "easeInOut" }}
+              >
+                Clique para expandir o Card
+              </motion.span>
+              <motion.span
+                className={cardArrow}
+                variants={{ hover: { x: 4, y: -4 } }}
+              >
+                <svg className={cardArrowIcon} width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M7 17L17 7" />
+                  <path d="M7 7h10v10" />
+                </svg>
+              </motion.span>
+            </span>
           ) : null}
         </div>
         <span className={cardCategory}>{p.category}</span>

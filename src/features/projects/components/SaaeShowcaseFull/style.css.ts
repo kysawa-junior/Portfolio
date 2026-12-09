@@ -32,27 +32,6 @@ export const headerLogo = style({
   height: "auto",
 });
 
-export const codePreview = style({
-  gridColumn: 3,
-  justifySelf: "end",
-  display: "inline-flex",
-  alignItems: "center",
-  gap: 4,
-  marginRight: 40,
-  padding: "8px 16px",
-  borderRadius: 999,
-  background: white,
-  color: primary,
-  fontSize: 14,
-  fontWeight: 600,
-  lineHeight: "18px",
-  whiteSpace: "nowrap",
-  "@media": {
-    "(max-width: 600px)": {
-      display: "none",
-    },
-  },
-});
 
 export const screensGrid = style({
   display: "grid",
@@ -63,6 +42,7 @@ export const screensGrid = style({
 });
 
 export const phoneItem = style({
+  position: "relative",
   display: "flex",
   flexDirection: "column",
   alignItems: "center",

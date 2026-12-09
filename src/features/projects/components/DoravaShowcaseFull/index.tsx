@@ -7,6 +7,7 @@ import { ShowcaseIcon } from "../SaaeShowcase/icons";
 import type { DoravaProductArt } from "./model";
 import { useDoravaShowcaseFullViewModel } from "./viewmodel";
 import {
+  ShowcaseScreenAction,
   ShowcaseScreenProvider,
   useShowcaseScreen,
 } from "../ShowcaseScreenModal";
@@ -203,6 +204,7 @@ function Phone({
       whileHover={{ scale: reduceMotion ? 1 : 1.04 }}
     >
       {phone}
+      <ShowcaseScreenAction />
       <figcaption className={s.phoneLabel}>{label}</figcaption>
     </motion.figure>
   );
@@ -441,10 +443,6 @@ export function DoravaShowcaseFull() {
       <motion.header className={s.header} variants={itemVariants}>
         <span />
         <Brand />
-        <span className={s.codePreview}>
-          <ShowcaseIcon name="code" className={s.smallIcon} />
-          <span>Ver Prévia de Código</span>
-        </span>
       </motion.header>
 
       <div className={s.screensGrid}>

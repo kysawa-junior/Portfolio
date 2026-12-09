@@ -7,6 +7,7 @@ import { useId } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { ShowcaseIcon } from "../SaaeShowcase/icons";
 import {
+  ShowcaseScreenAction,
   ShowcaseScreenProvider,
   useShowcaseScreen,
 } from "../ShowcaseScreenModal";
@@ -416,7 +417,9 @@ function DesktopScreen({ label, tone, children, detail, small = false }: { label
   if (isSelected) return <figure className={`${s.screenItem} ${phonePlaceholder}`} aria-hidden="true">{window}{caption}</figure>;
   return (
     <motion.figure layoutId={layoutId} data-screen-trigger={layoutId} className={`${s.screenItem} ${phoneTrigger}`} variants={itemVariants} role="button" tabIndex={0} aria-label={`Abrir código da tela ${label}`} aria-haspopup="dialog" onClick={open} onKeyDown={onKeyDown} whileHover={{ scale: reduceMotion ? 1 : 1.025 }}>
-      {window}{caption}
+      {window}
+      <ShowcaseScreenAction />
+      {caption}
     </motion.figure>
   );
 }

@@ -6,6 +6,7 @@ import { DalenCurrency, DalenIcon, DalenMark } from "../DalenShowcase/icons";
 import { ShowcaseIcon } from "../SaaeShowcase/icons";
 import { useDalenShowcaseFullViewModel } from "./viewmodel";
 import {
+  ShowcaseScreenAction,
   ShowcaseScreenProvider,
   useShowcaseScreen,
 } from "../ShowcaseScreenModal";
@@ -159,6 +160,7 @@ function Phone({ label, children }: { label: string; children: ReactNode }) {
       whileHover={{ scale: reduceMotion ? 1 : 1.04 }}
     >
       {phone}
+      <ShowcaseScreenAction />
       <figcaption className={s.phoneLabel}>{label}</figcaption>
     </motion.figure>
   );
@@ -535,10 +537,6 @@ export function DalenShowcaseFull() {
     >
       <motion.header className={s.header} variants={itemVariants}>
         <DalenMark className={s.headerLogo} />
-        <span className={s.codePreview}>
-          <ShowcaseIcon name="code" className={s.iconSmall} />
-          <span>Ver Prévia de Código</span>
-        </span>
       </motion.header>
 
       <div className={s.screensGrid}>

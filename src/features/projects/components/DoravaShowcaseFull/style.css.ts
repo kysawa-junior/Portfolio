@@ -44,26 +44,6 @@ export const headerBrand = style({
 });
 export const headerLogo = style({ width: 44, height: 44, objectFit: "contain" });
 export const wordmark = style({ fontSize: 24, fontWeight: 700, lineHeight: 1, letterSpacing: 2 });
-export const codePreview = style({
-  gridColumn: 3,
-  justifySelf: "end",
-  display: "inline-flex",
-  alignItems: "center",
-  gap: 4,
-  marginRight: 40,
-  padding: "8px 16px",
-  borderRadius: 999,
-  background: white,
-  color: ink,
-  boxShadow: cardShadow,
-  fontSize: 14,
-  fontWeight: 600,
-  lineHeight: "18px",
-  whiteSpace: "nowrap",
-  "@media": {
-    "(max-width: 600px)": { gridColumn: 1, justifySelf: "center", marginRight: 0 },
-  },
-});
 
 export const screensGrid = style({
   display: "grid",
@@ -73,6 +53,7 @@ export const screensGrid = style({
   rowGap: 32,
 });
 export const phoneItem = style({
+  position: "relative",
   width: 216,
   display: "flex",
   flexDirection: "column",

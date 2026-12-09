@@ -15,6 +15,36 @@ export const phonePlaceholder = style({
   visibility: "hidden",
 });
 
+// botão flutuante "Ver código" exibido no hover/focus da tela clicável
+export const screenAction = style({
+  position: "absolute",
+  left: "50%",
+  bottom: 40,
+  zIndex: 3,
+  transform: "translate(-50%, 8px)",
+  opacity: 0,
+  pointerEvents: "none",
+  padding: "6px 12px",
+  borderRadius: 999,
+  background: "rgba(10, 12, 16, 0.88)",
+  color: "#FFFFFF",
+  fontFamily: vars.font.mono,
+  fontSize: 10,
+  fontWeight: 600,
+  letterSpacing: "0.08em",
+  textTransform: "uppercase",
+  whiteSpace: "nowrap",
+  backdropFilter: "blur(6px)",
+  WebkitBackdropFilter: "blur(6px)",
+  transition: "opacity 0.2s ease, transform 0.2s ease",
+  selectors: {
+    [`${phoneTrigger}:hover &, ${phoneTrigger}:focus-visible &`]: {
+      opacity: 1,
+      transform: "translate(-50%, 0)",
+    },
+  },
+});
+
 export const backdrop = style({
   position: "fixed",
   inset: 0,

@@ -8,6 +8,7 @@ import type { ShowcaseIconName } from "../SaaeShowcase/icons";
 import { saaeShowcaseModel } from "../SaaeShowcase/model";
 import { useSaaeShowcaseFullViewModel } from "./viewmodel";
 import {
+  ShowcaseScreenAction,
   ShowcaseScreenProvider,
   useShowcaseScreen,
 } from "../ShowcaseScreenModal";
@@ -84,6 +85,7 @@ function Phone({ label, tone = "light", children }: PhoneProps) {
       whileHover={{ scale: reduceMotion ? 1 : 1.04 }}
     >
       {phone}
+      <ShowcaseScreenAction />
       <figcaption className={s.phoneLabel}>{label}</figcaption>
     </motion.figure>
   );
@@ -188,10 +190,6 @@ export function SaaeShowcaseFull() {
           unoptimized
           className={s.headerLogo}
         />
-        <span className={s.codePreview}>
-          <ShowcaseIcon name="code" className={s.smallIcon} />
-          <span>Ver Prévia de Código</span>
-        </span>
       </motion.header>
 
       <div className={s.screensGrid}>

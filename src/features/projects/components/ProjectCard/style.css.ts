@@ -189,8 +189,41 @@ export const cardName = style({
 });
 
 export const cardArrow = style({
+  display: "inline-flex",
+  alignItems: "center",
+  justifyContent: "center",
   color: vars.color.pink,
   flexShrink: 0,
+});
+
+export const cardArrowIcon = style({
+  display: "block",
+});
+
+export const cardHintGroup = style({
+  display: "inline-flex",
+  alignItems: "center",
+  alignSelf: "center",
+  gap: vars.space.xs,
+  flexShrink: 0,
+});
+
+export const cardHint = style({
+  fontFamily: vars.font.mono,
+  fontSize: 10,
+  letterSpacing: "0.08em",
+  textTransform: "uppercase",
+  whiteSpace: "nowrap",
+  // texto com gradiente rosa → rosa claro (animado via backgroundPosition)
+  backgroundImage: `linear-gradient(90deg, ${vars.color.pink}, #FFB3D1, ${vars.color.pink})`,
+  backgroundSize: "200% 100%",
+  backgroundClip: "text",
+  WebkitBackgroundClip: "text",
+  color: "transparent",
+  WebkitTextFillColor: "transparent",
+  "@media": {
+    "(max-width: 480px)": { display: "none" },
+  },
 });
 
 export const cardCategory = style({

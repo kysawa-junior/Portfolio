@@ -118,6 +118,14 @@ export function useShowcaseScreen(
   };
 }
 
+export function ShowcaseScreenAction() {
+  return (
+    <span className={s.screenAction} aria-hidden="true">
+      Ver código
+    </span>
+  );
+}
+
 export function ShowcaseScreenModal() {
   const context = useContext(ShowcaseScreenContext);
   const reduceMotion = useReducedMotion();

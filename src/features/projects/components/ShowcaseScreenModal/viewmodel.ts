@@ -2,6 +2,8 @@
 
 import { useEffect, useRef } from "react";
 import type { ReactNode } from "react";
+import { createElementLenis } from "@/lib/smooth-scroll";
+import { composeScreenCode } from "./composeCode";
 
 export type ShowcaseProject = "saae" | "dalen" | "dorava" | "lienne";
 export type ShowcaseScreenVariant = "phone" | "desktop";
@@ -47,6 +49,9 @@ export function getShowcaseScreenCode(
   project: ShowcaseProject,
   label: string,
 ) {
+  const realCode = composeScreenCode[createShowcaseScreenId(project, label)];
+  if (realCode) return realCode;
+
   const componentName = `${screenNameParts(label)
     .map((part) => `${part.charAt(0).toUpperCase()}${part.slice(1)}`)
     .join("")}Screen`;
@@ -58,14 +63,24 @@ export function useShowcaseScreenModalViewModel(
   selected: ShowcaseScreenSelection | null,
   onClose: () => void,
 ) {
-  const closeButtonRef = useRef<HTMLButtonElement>(null);
   const codeRef = useRef<HTMLPreElement>(null);
+
+  useEffect(() => {
+    const element = codeRef.current;
+    if (!selected || !element) return;
+
+    const lenis = createElementLenis(element);
+
+    return () => {
+      lenis.destroy();
+    };
+  }, [selected]);
 
   useEffect(() => {
     if (!selected) return;
 
     const focusFrame = requestAnimationFrame(() => {
-      closeButtonRef.current?.focus();
+      codeRef.current?.focus();
     });
 
     const handleKeyDown = (event: KeyboardEvent) => {
@@ -78,10 +93,9 @@ export function useShowcaseScreenModalViewModel(
 
       if (event.key !== "Tab") return;
 
-      const focusable: HTMLElement[] = [
-        closeButtonRef.current,
-        codeRef.current,
-      ].filter((element) => element !== null);
+      const focusable: HTMLElement[] = [codeRef.current].filter(
+        (element) => element !== null,
+      );
       const currentIndex = focusable.indexOf(
         document.activeElement as HTMLElement,
       );
@@ -111,5 +125,5 @@ export function useShowcaseScreenModalViewModel(
     };
   }, [selected, onClose]);
 
-  return { closeButtonRef, codeRef };
+  return { codeRef };
 }

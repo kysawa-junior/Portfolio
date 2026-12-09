@@ -93,30 +93,6 @@ export const title = style({
   lineHeight: "28px",
 });
 
-export const closeButton = style({
-  minHeight: 44,
-  display: "inline-flex",
-  alignItems: "center",
-  justifyContent: "center",
-  gap: 8,
-  flexShrink: 0,
-  padding: "8px 14px",
-  border: "1px solid #3A404D",
-  borderRadius: 12,
-  background: "#1A1D24",
-  color: "#FFFFFF",
-  cursor: "pointer",
-  fontFamily: "var(--font-outfit), sans-serif",
-  fontSize: 13,
-  fontWeight: 600,
-  selectors: {
-    "&:focus-visible": {
-      outline: "2px solid #FFFFFF",
-      outlineOffset: 3,
-    },
-  },
-});
-
 export const content = style({
   minHeight: 0,
   display: "grid",
@@ -270,7 +246,6 @@ export const code = style({
   overflow: "auto",
   margin: 0,
   padding: 20,
-  border: "1px solid #292E38",
   borderRadius: 16,
   background: "#090B10",
   color: "#D7E0EE",

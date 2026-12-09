@@ -19,7 +19,7 @@ import {
   useReducedMotion,
 } from "motion/react";
 import * as s from "./style.css";
-import { highlightTsx } from "./highlight";
+import { highlightKotlin, highlightTsx } from "./highlight";
 import {
   createShowcaseScreenId,
   getShowcaseScreenCode,
@@ -123,10 +123,7 @@ export function ShowcaseScreenModal() {
   const reduceMotion = useReducedMotion();
   const selected = context?.selected ?? null;
   const closeScreen = context?.closeScreen ?? (() => {});
-  const { closeButtonRef, codeRef } = useShowcaseScreenModalViewModel(
-    selected,
-    closeScreen,
-  );
+  const { codeRef } = useShowcaseScreenModalViewModel(selected, closeScreen);
 
   if (typeof document === "undefined") return null;
 
@@ -140,6 +137,8 @@ export function ShowcaseScreenModal() {
           : "Lienne"
     : null;
   const isDesktop = selected?.variant === "desktop";
+  const isKotlin =
+    selected?.project === "saae" || selected?.project === "dalen";
 
   return createPortal(
     <AnimatePresence initial={false}>
@@ -170,27 +169,6 @@ export function ShowcaseScreenModal() {
                   {selected.label}
                 </h2>
               </div>
-              <button
-                ref={closeButtonRef}
-                type="button"
-                className={s.closeButton}
-                onClick={closeScreen}
-                aria-label={`Fechar detalhes da tela ${selected.label}`}
-              >
-                <svg
-                  width="16"
-                  height="16"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  aria-hidden="true"
-                >
-                  <path d="M6 6l12 12M18 6 6 18" />
-                </svg>
-                Fechar
-              </button>
             </header>
             <div className={isDesktop ? s.contentDesktop : s.content}>
               <div className={isDesktop ? s.previewDesktop : s.preview}>
@@ -233,7 +211,9 @@ export function ShowcaseScreenModal() {
               <section className={s.codePanel} aria-label="Prévia de código">
                 <div className={s.codeHeader}>
                   <h3 className={s.codeTitle}>Prévia de código</h3>
-                  <span className={s.languageBadge}>TypeScript · TSX</span>
+                  <span className={s.languageBadge}>
+                    {isKotlin ? "Kotlin · Jetpack Compose" : "TypeScript · TSX"}
+                  </span>
                 </div>
                 <pre
                   ref={codeRef}
@@ -241,7 +221,11 @@ export function ShowcaseScreenModal() {
                   tabIndex={0}
                   aria-label={`Código de exemplo da tela ${selected.label}`}
                 >
-                  <code>{highlightTsx(selected.code)}</code>
+                  <code>
+                    {isKotlin
+                      ? highlightKotlin(selected.code)
+                      : highlightTsx(selected.code)}
+                  </code>
                 </pre>
               </section>
             </div>

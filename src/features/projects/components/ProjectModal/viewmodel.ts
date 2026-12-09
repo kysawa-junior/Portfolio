@@ -2,12 +2,26 @@
 
 import { useEffect, useRef } from "react";
 import type { Project } from "../../model/types";
+import { createElementLenis } from "@/lib/smooth-scroll";
 
 export function useProjectModalViewModel(
   project: Project | null,
   onClose: () => void,
 ) {
   const closeButtonRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    if (!project) return;
+
+    const element = document.getElementById("project-dialog");
+    if (!element) return;
+
+    const lenis = createElementLenis(element);
+
+    return () => {
+      lenis.destroy();
+    };
+  }, [project]);
 
   useEffect(() => {
     if (!project) return;
